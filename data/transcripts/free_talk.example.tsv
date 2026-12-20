@@ -1,0 +1,7 @@
+# Copy to data/transcripts/free_talk.tsv (git-ignored) and put YOUR corrected transcripts in it.
+# Hand-corrected transcripts of the free-talk pieces (data/clean/free_talk/<id>.wav). Start from the ASR drafts that
+# scripts/data/prep_data.py writes to data/clean/free_talk_asr.tsv and fix every word by ear (spelling only, keep the
+# words exactly as spoken). Leave out pieces you don't want to train on (personal details, mumbling). TAB-separated.
+id	text
+ft_002	आज म बिहान अलि ढिलो उठेँ, अनि चिया खाएर सिधै काममा लागेँ। तर मलाई के लाग्छ भन्दा,
+ft_003	मौसम राम्रो भएकाले बेलुका अलिकति घुम्न जाने विचार छ, तर

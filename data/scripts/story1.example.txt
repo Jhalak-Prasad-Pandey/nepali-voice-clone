@@ -1,0 +1,6 @@
+# Example script format for scripts/data/align_drafts.py. Copy to data/scripts/story1.txt (git-ignored) and write
+# YOUR story: one sentence per line, lines starting with # are comments.
+# {a|b} = you said it differently in different takes; the aligner picks whichever each take matches.
+एउटा सानो गाउँमा एउटा बुढो किसान बस्थ्यो।
+ऊ हरेक बिहान {सबेरै|चाँडै} उठेर खेततिर जान्थ्यो।
+एक दिन बाटोमा उसले एउटा सुनौलो चरा देख्यो।

@@ -1,0 +1,4 @@
+# Copy to data/transcripts/exclude.txt (git-ignored). Clips to keep OUT of the dataset, one id per line
+# (ids as in data/dataset/*.jsonl), with the reason after a #.
+read_17                # possibly read a different word than the script
+story_ep3_d2_005       # restart inside the clip

@@ -1,0 +1,45 @@
+# environments and caches
+.venv*/
+__pycache__/
+*.pyc
+third_party/
+
+# personal voice data and anything that can synthesize a voice: never commit
+recordings/**/*.m4a
+recordings/**/*.mp4
+recordings/**/*.wav
+recordings/**/*.mp3
+recordings/**/*.ogg
+recordings/more/
+recordings/part_a/
+data/clean/
+data/dataset/wavs/
+voices/*/
+colab/
+outputs/
+
+# large model weights / downloads
+models/
+*.safetensors
+*.pt
+*.ckpt
+*.onnx
+*.zip
+*.wav
+*.m4a
+*.mp3
+*.mp4
+*.ogg
+
+# secrets
+.env
+*.token
+kaggle.json
+access_token
+
+# your own texts (transcripts of your speech, your story scripts): kept local; *.example.* files show the format
+data/transcripts/*
+!data/transcripts/*.example.*
+data/scripts/*
+!data/scripts/*.example.*
+data/dataset/*

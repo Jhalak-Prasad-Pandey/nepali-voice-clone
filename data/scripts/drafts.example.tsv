@@ -1,0 +1,7 @@
+# Copy to data/scripts/drafts.tsv (git-ignored).
+# Long draft recordings in recordings/more/ -> short name (slug) -> the canonical script in data/scripts/<script>.txt
+# Columns are TAB-separated. Lines starting with # are ignored. Used by scripts/data/prep_more.py and align_drafts.py.
+file	slug	script
+Draft1 ep1.m4a	ep1_d1	story1
+Draft2 ep1.m4a	ep1_d2	story1
+Take 1 ep2.m4a	ep2_t1	story2

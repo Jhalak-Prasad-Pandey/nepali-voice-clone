@@ -1,0 +1,33 @@
+name: check
+on: [push, pull_request]
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Python files compile
+        run: python -m compileall -q scripts training notebooks
+      - name: Notebooks are in sync with the scripts
+        run: |
+          python notebooks/build_notebooks.py
+          git diff --exit-code notebooks/
+      - name: Shell scripts parse
+        run: for f in setup/*.sh; do bash -n "$f"; done
+      - name: Relative links in Markdown point to existing files
+        run: |
+          python - <<'PY'
+          import glob, os, re, sys
+          bad = 0
+          for md in glob.glob("**/*.md", recursive=True):
+              for t in re.findall(r"\]\(([^)#\s]+)", open(md, encoding="utf-8").read()):
+                  if not t.startswith(("http", "mailto")) and not os.path.exists(os.path.join(os.path.dirname(md), t)):
+                      print("broken link:", md, t); bad += 1
+          sys.exit(bad)
+          PY
+      - name: No voice data or secrets committed
+        run: |
+          ! git ls-files | grep -iE '\.(wav|m4a|mp3|ogg|flac|zip|safetensors|pt|ckpt|onnx)$'
+          ! git grep -nIE 'KGAT_|hf_[A-Za-z0-9]{30,}|ghp_[A-Za-z0-9]{30,}' -- ':!.github'
